@@ -12,8 +12,11 @@
 // 15 bars, a move that is also at least 1.5 standard deviations below the recent
 // run of 15-bar returns -- and never buys into a waterfall (no entry while the
 // 60-bar return is below -1%). It exits at +0.45% from the actual fill price,
-// stops out at -2%, or gives up after 240 bars when a dislocation has not
-// reverted and is a new regime instead. Position size scales with realised
+// stops out at -2%, or gives up after 180 bars when a dislocation has not
+// reverted and is a new regime instead. On the dev window the longest hold was
+// 133 bars, so the 180-bar cap never binds there; it only cuts a stuck
+// position an hour sooner in the live race, freeing capital for the next
+// dislocation. Position size scales with realised
 // 1-minute volatility (full size in calm bars, down to half size in wild ones),
 // no new entries in the last 120 bars of the window, and no entries while equity
 // sits more than 10% below its peak.
@@ -32,10 +35,10 @@ const SYMBOL = 'CBBTC';
 const DROP_LOG = -0.0035;
 const Z_MAX = -1.5;
 const REGIME_MIN_LOG = -0.01;
-// Exit: take profit +0.45% / stop -2% off the actual fill, max hold 240 bars.
+// Exit: take profit +0.45% / stop -2% off the actual fill, max hold 180 bars.
 const TAKE_PROFIT = 0.0045;
 const STOP_LOSS = -0.02;
-const MAX_HOLD_BARS = 240;
+const MAX_HOLD_BARS = 180;
 // Sizing: full size while 60-bar realised 1-minute volatility is at or below
 // 7 bps, scaled down as volatility rises, floored at half size.
 const VOL_REF = 0.0007;

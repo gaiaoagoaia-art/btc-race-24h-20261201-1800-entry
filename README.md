@@ -18,9 +18,11 @@ only genuine dislocations and prices every exit off the actual fill:
 - **Regime filter** — no entry while the 60-bar return is below -1%: never buy
   into a waterfall.
 - **Exit** — take profit at +0.45% from the actual fill price, stop-loss at -2%,
-  or give up after 240 bars (4h) when a dislocation has not reverted and is a
+  or give up after 180 bars (3h) when a dislocation has not reverted and is a
   new regime instead. Exits are decided on each bar's close and fill at the next
-  bar's open.
+  bar's open. (The cap was 240 bars; it was tightened to 180 because the longest
+  hold on the dev window was 133 bars, so the tighter cap leaves the dev grade
+  unchanged and only cuts a stuck position sooner live.)
 - **Sizing** — volatility-scaled: full size while 60-bar realised 1-minute
   volatility is at or below 7 bps, scaled down as volatility rises, floored at
   half size. A full-size round trip pays ~30 bps in fee, slippage and impact, so
